@@ -23,7 +23,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .desk{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--night);color:#fff}
 .wall{position:absolute;inset:0 0 64px;background-size:cover;background-position:center 40%;opacity:0;transition:opacity .9s steps(8)}
 .wall.on{opacity:1}
-.shade{position:absolute;inset:0 0 64px;background:linear-gradient(90deg,rgba(14,16,38,.84),rgba(14,16,38,.5) 42%,rgba(14,16,38,0) 72%)}
+/* the whole painting, never cropped or stretched, over a soft copy of itself */
+.wall{overflow:hidden}.wall:before,.wall:after{content:"";position:absolute;inset:0;background-image:inherit;background-repeat:no-repeat}
+.wall:before{inset:-40px;background-size:cover;background-position:center;filter:blur(22px) brightness(.62)}
+.wall:after{background-size:contain;background-position:right center}
+.shade{position:absolute;inset:0 0 64px;background:linear-gradient(90deg,rgba(14,16,38,.8),rgba(14,16,38,.55) 34%,rgba(14,16,38,0) 58%)}
 .pitch{position:absolute;left:clamp(24px,5vw,80px);top:clamp(36px,9vh,110px);max-width:min(760px,88vw)}
 .pitch p{text-wrap:pretty;font-size:clamp(18px,1.7vw,23px);line-height:1.5;max-width:27em;margin:20px 0 24px}
 .cta{display:inline-block;background:var(--gold);color:var(--ink);border:4px solid var(--ink);box-shadow:0 0 0 4px var(--gold);padding:10px 22px;font-weight:700;text-decoration:none;margin:4px}
@@ -104,9 +108,11 @@ footer a{color:#fff;font-weight:600}footer p{margin:4px 0 0}
 .lead,.row{gap:20px}.row{margin-bottom:56px}.row.flip>:first-child{order:2}
 .shade{background:linear-gradient(rgba(14,16,38,.86),rgba(14,16,38,.5) 55%,rgba(14,16,38,.05))}
 .desk{min-height:850px}.pitch{top:28px}.pitch p{margin:14px 0 16px}.pitch .cta{padding:8px 14px;font-size:16px}h1{font-size:60px}
+.wall:after{background-position:center 58%}
 .bar span{display:none}.bar button{width:auto;flex:1;max-width:80px}
 .bubble p{font-size:17px;min-height:6.4em}
 }
+@media(max-width:520px){.desk{min-height:1080px}.wall:after{background-position:center bottom 352px}.shade{background:linear-gradient(rgba(14,16,38,.8),rgba(14,16,38,.55) 30%,rgba(14,16,38,0) 36%)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.merlin.talk,.duck,.zz{animation:none}.duck{left:34%}.wall{transition:none}}
 </style></head><body>
 
@@ -123,7 +129,7 @@ footer a{color:#fff;font-weight:600}footer p{margin:4px 0 0}
 
 <section class="inside" id="inside"><div class="wrap">
 <div class="lead"><h2>Now step inside it</h2><p>Merlin opens a doorway and your wallpaper becomes a pixel world. Throw spells, fight what's hiding in there, collect paint, spend it on upgrades and face the boss. It works with your own pictures too.</p></div>
-<div class="wipe" id="wipe"><img src="img/ee484acd8e.jpg" alt="The Starry Night as a playable pixel level, with a wizard and creatures"><img class="top" src="img/54ef076563.jpg" alt="The Starry Night by Vincent van Gogh"><i></i><input type="range" min="0" max="100" value="50" aria-label="Slide between the painting and the level"></div>
+<div class="wipe" id="wipe"><img src="img/ee484acd8e.jpg" alt="The Starry Night as a playable pixel level, with a wizard and creatures"><img class="top" src="img/da19786d3a.jpg" alt="The Starry Night by Vincent van Gogh"><i></i><input type="range" min="0" max="100" value="50" aria-label="Slide between the painting and the level"></div>
 <p class="hint">Drag across the picture. The left side is Van Gogh's. The right side is yours.</p>
 </div></section>
 
