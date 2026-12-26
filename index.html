@@ -23,10 +23,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .desk{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--night);color:#fff}
 .wall{position:absolute;inset:0 0 64px;background-size:cover;background-position:center 40%;opacity:0;transition:opacity .9s steps(8)}
 .wall.on{opacity:1}
-/* the painting fills the screen, never stretched, and drifts slowly so all of it comes past */
-.wall{overflow:hidden;container-type:size}
-.wall:after{content:"";position:absolute;left:0;top:0;width:max(100cqw,100cqh*var(--r));aspect-ratio:var(--r);background-image:inherit;background-size:100% 100%;animation:drift 50s ease-in-out infinite alternate;will-change:transform}
-@keyframes drift{0%,6%{transform:none}94%,to{transform:translate(calc(100cqw - 100%),calc(100cqh - 100%))}}
+/* the painting fills the screen and sits still, like a real wallpaper; --y picks the best part of it to show */
+.wall{overflow:hidden}
+.wall:after{content:"";position:absolute;inset:0;background-image:inherit;background-repeat:no-repeat;background-size:cover;background-position:50% var(--y)}
 .shade{position:absolute;inset:0 0 64px;background:linear-gradient(90deg,rgba(14,16,38,.86),rgba(14,16,38,.62) 30%,rgba(14,16,38,0) 62%)}
 .pitch{position:absolute;left:clamp(24px,5vw,80px);top:clamp(36px,9vh,110px);max-width:min(760px,88vw)}
 .pitch p{text-wrap:pretty;font-size:clamp(18px,1.7vw,23px);line-height:1.5;max-width:27em;margin:20px 0 24px}
@@ -113,13 +112,13 @@ footer a{color:#fff;font-weight:600}footer p{margin:4px 0 0}
 }
 @media(max-width:520px){.desk{min-height:1080px}
 .wall:before{content:"";position:absolute;inset:-40px;background-image:inherit;background-size:cover;background-position:center;filter:blur(22px) brightness(.62)}
-.wall:after{inset:0;width:auto;aspect-ratio:auto;animation:none;background-repeat:no-repeat;background-size:contain;background-position:center bottom 352px}
+.wall:after{background-size:contain;background-position:center bottom 352px}
 .shade{background:linear-gradient(rgba(14,16,38,.8),rgba(14,16,38,.55) 30%,rgba(14,16,38,0) 36%)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.merlin.talk,.duck,.zz{animation:none}.duck{left:34%}.wall{transition:none}.wall:after{animation-play-state:paused;animation-delay:-20s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.merlin.talk,.duck,.zz{animation:none}.duck{left:34%}.wall{transition:none}}
 </style></head><body>
 
 <header class="desk" id="top">
-<div class="wall" style="--r:1.2625;background-image:url(img/165a865439.jpg)"></div><div class="wall" style="--r:1.3469;background-image:url(img/3c29f457ed.jpg)"></div><div class="wall" style="--r:1.4050;background-image:url(img/b5d30d785e.jpg)"></div><div class="wall" style="--r:1.5025;background-image:url(img/80b3f8a531.jpg)"></div><div class="wall" style="--r:1.2294;background-image:url(img/470be71e63.jpg)"></div>
+<div class="wall" style="--y:12%;background-image:url(img/165a865439.jpg)"></div><div class="wall" style="--y:68%;background-image:url(img/3c29f457ed.jpg)"></div><div class="wall" style="--y:50%;background-image:url(img/b5d30d785e.jpg)"></div><div class="wall" style="--y:30%;background-image:url(img/80b3f8a531.jpg)"></div><div class="wall" style="--y:62%;background-image:url(img/470be71e63.jpg)"></div>
 <div class="shade"></div>
 <div class="pitch"><h1>A wizard lives on your desktop</h1>
 <p>Merlin knows the stories behind famous paintings. Hang one as your wallpaper and he'll tell you its secrets. Ask nicely and he'll take you inside.</p>
